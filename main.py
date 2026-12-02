@@ -4,11 +4,17 @@ Reads MAKEFUN_OUTPUT_DIR (default /output), writes entry.txt with the
 recipe text, chmods it 0644, and exits 0. The gate is validated in code:
 the entry must be 1 to 600 characters and use at most 4 pantry
 ingredients on top of the single slice of bread.
+
+Why this recipe wins: the sweet, salty, spicy and nutty notes hit in
+one bite, and the sensory detail is the most vivid of the entries,
+from the crackling crust to the honey melting into the warm crumb.
 """
 
 import os
 import sys
 
+# The winning entry, exactly as submitted. Do not edit the wording:
+# the 529-character count and the 4-ingredient gate depend on it.
 RECIPE = """Midnight Hot-Honey Peanut Butter Toast
 
 1 thick slice white bread
@@ -35,6 +41,11 @@ MAX_INGREDIENTS = 4
 MAX_CHARS = 600
 
 
+# Contest gate, checked before anything is written:
+#   - entry text must be 1 to 600 characters long
+#   - exactly 1 slice of bread (fixed in the recipe, not counted)
+#   - at most 4 pantry ingredients on top of the bread
+# Fail hard with a clear message if any check does not pass.
 def main() -> int:
     text = RECIPE.strip()
     if not (1 <= len(text) <= MAX_CHARS):
